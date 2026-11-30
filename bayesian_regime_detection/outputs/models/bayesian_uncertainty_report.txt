@@ -1,0 +1,13 @@
+Bayesian Transition Uncertainty — Research Diagnostics
+=======================================================
+Posterior Monte Carlo draws: 500
+Observations: 2425
+Transition rows use a Dirichlet posterior: expected training transition counts plus a sticky prior. Expected counts come from HMM smoothed state-pair probabilities, so this is a conditional approximation rather than exact integration over all latent-state paths.
+Emission means/variances, scaler, start probabilities, and heuristic state labels are held fixed at their fitted HMM estimates.
+Therefore, intervals quantify transition-parameter uncertainty only; they do not include emission-parameter, feature, or regime-label uncertainty.
+Regime intervals are pointwise 90% posterior credible intervals, not simultaneous bands and not predictive confidence guarantees.
+This is a conditional Bayesian layer around a frequentist HMM; it is not a fully Bayesian HMM.
+
+Outputs:
+bayesian_regime_probabilities.csv
+bayesian_transition_posterior.csv

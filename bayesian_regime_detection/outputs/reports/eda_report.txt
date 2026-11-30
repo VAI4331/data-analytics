@@ -1,0 +1,35 @@
+Bayesian Regime Detection Engine — Exploratory Data Analysis
+==============================================================
+
+Observations: 2459
+Date range: 2015-01-02 to 2024-12-31
+NIFTY 50 change across available observations: 181.64% (price change, not a risk-adjusted return)
+Mean daily NIFTY 50 return: 0.0477%
+Daily return standard deviation: 1.0478%
+Latest annualized 20-day realized volatility: 10.90%
+Latest 14-day RSI: 37.40
+Latest India VIX close: 14.45
+
+Financial interpretation:
+- Price and moving averages: show market level and smoothed trend. Moving-average crossovers are descriptive and can lag price changes.
+- Daily returns: show day-to-day percentage changes; extreme observations may be real market events and are not automatically removed.
+- Return distribution: helps inspect asymmetry and tail events; a bell-shaped distribution should not be assumed.
+- Realized volatility: rolling standard deviation of past returns, annualized using 252 trading days; it measures variability, not direction.
+- Trading volume: indicates reported trading activity when the source provides meaningful volume. Index volume may be unavailable or not comparable.
+- RSI: a bounded momentum indicator. The 30/70 lines are conventional references, not guaranteed reversal signals.
+- India VIX: option-implied near-term volatility expectations, not a forecast of whether prices will rise or fall.
+
+Caveats:
+- These charts describe historical data and do not establish causal effects.
+- Results depend on the input source, date range, and missing observations.
+- This exploratory report does not assign objective market-regime ground truth or provide investment advice.
+
+Generated charts:
+- nifty50_price_moving_averages.png
+- nifty50_daily_returns.png
+- nifty50_return_distribution.png
+- nifty50_realized_volatility.png
+- nifty50_volume.png
+- nifty50_rsi.png
+- india_vix.png
+- interactive_market_overview.html

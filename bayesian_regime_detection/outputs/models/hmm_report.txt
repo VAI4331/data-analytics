@@ -1,0 +1,19 @@
+Five-State Gaussian HMM — Research Diagnostics
+==============================================
+Usable observations: 2425
+Training observations: 1940
+Chronological holdout observations: 485
+Features: NIFTY50_DailyReturn, NIFTY50_Volatility20D, NIFTYBANK_DailyReturn, INDIAVIX_Close
+Training log likelihood: -5188.457
+EM iterations: 53
+Converged: True
+Serialized model and scaler: hmm_model.joblib
+
+State names are heuristic archetypes assigned using standardized training-state average return, realized volatility, and India VIX.
+Risk-On favours stronger returns with lower risk; Risk-Off favours weaker returns with higher risk; Transitional favours average characteristics; Late-Cycle favours positive returns with elevated risk; Post-Shock favours positive rebound-like returns with elevated risk. These are heuristic score profiles, not economic facts.
+These names are not objective ground truth. The HMM is unsupervised, and no accuracy score is reported against invented labels.
+
+Probabilities use forward filtering. The model and scaler are fitted only on the chronological training segment; test probabilities update sequentially from past and current observations.
+Training probabilities are in-sample and should not be interpreted as out-of-sample forecast performance.
+
+This Gaussian HMM uses Baum-Welch maximum-likelihood estimation and is a frequentist latent-state model, not Bayesian deep learning. Its filtered state probabilities represent uncertainty conditional on fitted model parameters and do not include parameter uncertainty.
